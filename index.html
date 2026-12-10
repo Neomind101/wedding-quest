@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>두근두근 웨딩 대작전</title>
+<style>
+  :root {
+    --bg: #FFF8FA;
+    --surface: #FFFFFF;
+    --surface-2: #FFF0F4;
+    --ink: #2B1E24;
+    --muted: #826E76;
+    --line: #F5DCE3;
+    --rose: #FF5C8A;
+    --rose-soft: #FFE3EC;
+    --groom: #4D7CFE;
+    --groom-soft: #E8EFFF;
+    --together: #9A6BFF;
+    --together-soft: #F1EAFF;
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --mint: #10B981;
+    --mint-soft: #D1FAE5;
+    --shadow: 0 6px 20px rgba(255, 92, 138, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181316;
+      --surface: #231C20;
+      --surface-2: #2E2228;
+      --ink: #F9EEF2;
+      --muted: #B8A3AC;
+      --line: #3E2E35;
+      --rose: #FF759C;
+      --rose-soft: #45202C;
+      --groom: #6E9BFF;
+      --groom-soft: #1E2B47;
+      --together: #B48FFF;
+      --together-soft: #2E2346;
+      --gold: #FBBF24;
+      --gold-soft: #3B2E14;
+      --mint: #34D399;
+      --mint-soft: #15382B;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+
+  .app {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--rose-soft) 0%, var(--surface) 58%, var(--gold-soft) 100%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px 16px 15px;
+    box-shadow: var(--shadow);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .avatar-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 2px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(255, 92, 138, 0.15);
+    animation: floaty 2.8s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .top-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .dday-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: #fff;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+  }
+  .cfg-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .setup-panel {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .setup-panel { grid-template-columns: 1fr; }
+  }
+  .setup-item label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .setup-item input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .level-box {
+    margin-top: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .level-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 16px;
+  }
+  .lv-chip {
+    background: var(--gold);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+  .exp-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .bar-track {
+    width: 100%;
+    height: 11px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .player-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .player-info { min-width: 0; }
+  .player-name {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .player-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .player-pts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .player-card.bride .player-pts { color: var(--rose); }
+  .player-card.groom .player-pts { color: var(--groom); }
+
+  .cheer-strip {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .cheer-strip { grid-template-columns: 1fr; }
+  }
+  .cheer-box {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cheer-label { font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .cheer-input {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    font-family: inherit;
+  }
+  .cheer-input::placeholder { color: var(--muted); opacity: 0.7; }
+
+  /* Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 7px;
+    margin: 14px 0 12px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .stage-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .stage-chips::-webkit-scrollbar { display: none; }
+  .stage-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .stage-chip.active {
+    background: var(--rose-soft);
+    color: var(--rose);
+    border-color: var(--rose);
+  }
+
+  /* Boss Bar */
+  .stage-group { margin-bottom: 18px; }
+  .boss-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+  }
+  .boss-card.cleared {
+    background: var(--mint-soft);
+    border-color: var(--mint);
+  }
+  .boss-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .boss-name {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 16px;
+  }
+  .boss-hp-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--rose);
+  }
+  .boss-card.cleared .boss-hp-text { color: var(--mint); }
+  .hp-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FB7185, #EF4444);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .boss-card.cleared .hp-fill {
+    background: var(--mint);
+  }
+
+  .quest-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  @media (min-width: 720px) {
+    .quest-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  .quest-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quest-card.done {
+    background: var(--surface-2);
+    border-color: transparent;
+  }
+  .quest-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .quest-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0;
+    word-break: keep-all;
+  }
+  .quest-card.done .quest-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .quest-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .xp-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .quest-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .owner-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .owner-bride { background: var(--rose-soft); color: var(--rose); }
+  .owner-groom { background: var(--groom-soft); color: var(--groom); }
+  .owner-together { background: var(--together-soft); color: var(--together); }
+
+  .action-btns { display: flex; gap: 5px; align-items: center; }
+  .stamp-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .stamp-btn:active { transform: scale(0.95); }
+  .stamp-btn.selected-bride { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .stamp-btn.selected-groom { background: var(--groom); color: #fff; border-color: var(--groom); }
+  .stamp-btn.selected-together { background: var(--together); color: #fff; border-color: var(--together); }
+
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  /* Add box */
+  .add-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 16px;
+  }
+  .add-title { font-size: 13.5px; font-weight: 700; margin: 0 0 9px; }
+  .add-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .add-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .field {
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .primary-btn {
+    border: none;
+    background: var(--rose);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Roulette */
+  .roulette-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .roulette-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+  .roulette-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .roulette-display {
+    background: linear-gradient(135deg, var(--rose-soft), var(--gold-soft));
+    border: 2px solid var(--rose);
+    border-radius: 18px;
+    padding: 20px 14px;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    margin-bottom: 14px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .spin-btn {
+    border: none;
+    background: linear-gradient(90deg, var(--rose), var(--together));
+    color: #fff;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 17px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 92, 138, 0.25);
+  }
+  .spin-btn:disabled { opacity: 0.6; cursor: default; }
+  .roulette-options {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .r-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .r-chip button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0;
+  }
+
+  /* Badges */
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .badge-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .badge-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .badge-card.locked {
+    opacity: 0.48;
+    filter: grayscale(0.8);
+  }
+  .badge-card.unlocked {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 45%);
+  }
+  .badge-ico { font-size: 30px; margin-bottom: 6px; }
+  .badge-name { font-size: 13.5px; font-weight: 800; margin: 0 0 3px; }
+  .badge-desc { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+  /* Coupons */
+  .coupon-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .coupon-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .coupon-card {
+    background: var(--surface);
+    border: 1.5px dashed var(--rose);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .coupon-card.used { border-color: var(--line); opacity: 0.6; }
+  .coupon-name { font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+  .coupon-meta { font-size: 12px; color: var(--muted); }
+  .coupon-btn {
+    border: none;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .coupon-card.used .coupon-btn { background: var(--surface-2); color: var(--muted); }
+
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    z-index: 999;
+    animation: popUp 0.75s ease-out forwards;
+  }
+  @keyframes popUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(-50%, -44px) scale(1.25); }
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="title-wrap">
+        <div class="avatar-box" id="avatarBox">🐣</div>
+        <div>
+          <h1>🎀 두근두근 웨딩 대작전</h1>
+          <p class="subtitle">보스 깨고 레벨업하는 예신·예랑 공동 퀘스트!</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" class="dday-pill" id="ddayBtn">📅 본식 D-Day 설정</button>
+        <button type="button" class="cfg-btn" id="toggleSetupBtn">⚙️ 커플 설정</button>
+      </div>
+    </div>
+
+    <div class="setup-panel hidden" id="setupPanel">
+      <div class="setup-item">
+        <label for="brideNameInput">👰‍♀️ 예신 닉네임</label>
+        <input id="brideNameInput" type="text" maxlength="12" placeholder="예신">
+      </div>
+      <div class="setup-item">
+        <label for="groomNameInput">🤵‍♂️ 예랑 닉네임</label>
+        <input id="groomNameInput" type="text" maxlength="12" placeholder="예랑">
+      </div>
+      <div class="setup-item">
+        <label for="weddingDateInput">📅 본식 날짜</label>
+        <input id="weddingDateInput" type="date">
+      </div>
+    </div>
+
+    <div class="level-box">
+      <div class="level-row">
+        <div class="level-badge">
+          <span class="lv-chip" id="lvChip">LV.1</span>
+          <span id="lvTitle">콩닥콩닥 첫걸음 커플</span>
+        </div>
+        <span class="exp-text" id="expText">0 / 100 EXP</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="expBar"></div>
+      </div>
+
+      <div class="players">
+        <div class="player-card bride">
+          <div class="player-info">
+            <div class="player-name" id="brideLabel">👰‍♀️ 예신</div>
+            <div class="player-sub" id="brideCount">클리어 0개</div>
+          </div>
+          <div class="player-pts" id="bridePts">0 P</div>
+        </div>
+        <div class="player-card groom">
+          <div class="player-info">
+            <div class="player-name" id="groomLabel">🤵‍♂️ 예랑</div>
+            <div class="player-sub" id="groomCount">클리어 0개</div>
+          </div>
+          <div class="player-pts" id="groomPts">0 P</div>
+        </div>
+      </div>
+
+      <div class="cheer-strip">
+        <div class="cheer-box">
+          <span class="cheer-label">👰‍♀️ 한마디</span>
+          <input class="cheer-input" id="cheerBride" type="text" maxlength="40" placeholder="예랑에게 응원 한마디 남기기!">
+        </div>
+        <div class="cheer-box">
+          <span class="cheer-label">🤵‍♂️ 한마디</span>
+          <input class="cheer-input" id="cheerGroom" type="text" maxlength="40" placeholder="예신에게 응원 한마디 남기기!">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="quests">🗺️ 보스 &amp; 퀘스트</button>
+    <button class="nav-tab" data-tab="roulette">🎡 평화 룰렛</button>
+    <button class="nav-tab" data-tab="badges">🏆 업적 도감</button>
+    <button class="nav-tab" data-tab="coupons">🎁 보상 쿠폰</button>
+  </nav>
+
+  <!-- QUESTS -->
+  <section id="tab-quests">
+    <div class="stage-chips" id="stageChips">
+      <button class="stage-chip active" data-stage="all">전체 보기</button>
+      <button class="stage-chip" data-stage="start">1. 상견례</button>
+      <button class="stage-chip" data-stage="hall">2. 웨딩홀</button>
+      <button class="stage-chip" data-stage="snap">3. 촬영·예물</button>
+      <button class="stage-chip" data-stage="invite">4. 청첩장</button>
+      <button class="stage-chip" data-stage="home">5. 신혼집</button>
+    </div>
+
+    <div class="add-box">
+      <p class="add-title">➕ 우리만의 퀘스트 추가하기</p>
+      <div class="add-grid">
+        <div class="add-row">
+          <input class="field" id="newTitle" type="text" maxlength="45" placeholder="할 일 이름 (예: 부케 디자인 고르기)">
+          <select class="field" id="newStage" style="max-width:150px;">
+            <option value="start">1. 상견례·날짜</option>
+            <option value="hall" selected>2. 웨딩홀·스드메</option>
+            <option value="snap">3. 촬영·예물·한복</option>
+            <option value="invite">4. 청첩장·하객</option>
+            <option value="home">5. 신혼집·허니문</option>
+          </select>
+        </div>
+        <div class="add-row">
+          <select class="field" id="newOwner" style="max-width:120px;">
+            <option value="together">같이 하기</option>
+            <option value="bride">예신 담당</option>
+            <option value="groom">예랑 담당</option>
+          </select>
+          <select class="field" id="newXp" style="max-width:110px;">
+            <option value="15">+15 EXP</option>
+            <option value="25" selected>+25 EXP</option>
+            <option value="40">+40 EXP</option>
+          </select>
+          <button class="primary-btn" id="addQuestBtn" type="button">추가</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="questContainer"></div>
+  </section>
+
+  <!-- ROULETTE -->
+  <section id="tab-roulette" class="hidden">
+    <div class="roulette-card">
+      <h2 class="roulette-title">🎡 의견 충돌 방지! 평화 해결 룰렛</h2>
+      <p class="roulette-sub">오늘 이거 누가 할지, 뭐 먹을지 애매할 때 딱 한 번 돌리기!</p>
+      <div class="roulette-display" id="rouletteDisplay">두근두근… 버튼을 눌러보세요!</div>
+      <button class="spin-btn" id="spinBtn" type="button">🎲 룰렛 돌리기!</button>
+      <div class="roulette-options" id="rouletteOptions"></div>
+      <div class="add-row" style="margin-top:14px;">
+        <input class="field" id="newRouletteOpt" type="text" maxlength="25" placeholder="항목 추가 (예: 가위바위보 이긴 사람)">
+        <button class="primary-btn" id="addRouletteBtn" type="button">넣기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section id="tab-badges" class="hidden">
+    <div class="badge-grid" id="badgeContainer"></div>
+  </section>
+
+  <!-- COUPONS -->
+  <section id="tab-coupons" class="hidden">
+    <div class="add-box">
+      <p class="add-title">🎟️ 우리만의 보상 쿠폰 만들기</p>
+      <div class="add-row">
+        <input class="field" id="newCouponName" type="text" maxlength="40" placeholder="예: 100P 달성 시 치킨 쏘기">
+        <input class="field" id="newCouponCond" type="text" maxlength="30" placeholder="조건 (예: 상시 / 200P 달성)">
+        <button class="primary-btn" id="addCouponBtn" type="button">만들기</button>
+      </div>
+    </div>
+    <div class="coupon-grid" id="couponContainer"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const STAGES = [
+    { id: 'start', name: '💐 Stage 1. 상견례 긴장 보스' },
+    { id: 'hall', name: '🐉 Stage 2. 웨딩홀·스드메 보스' },
+    { id: 'snap', name: '📸 Stage 3. 촬영·예물 체력 보스' },
+    { id: 'invite', name: '💌 Stage 4. 청첩장·하객 보스' },
+    { id: 'home', name: '✈️ Stage 5. 신혼집·허니문 최종 보스' }
+  ];
+
+  const DEFAULT_QUESTS = [
+    { id: 's1', stage: 'start', title: '결혼 예산 & 분담 큰 틀 잡기', desc: '서운하지 않게 미리 기준 정하기', owner: 'together', xp: 30 },
+    { id: 's2', stage: 'start', title: '상견례 날짜·식당 잡기 & 부모님 선물', desc: '양가 일정 조율 후 예약', owner: 'together', xp: 40 },
+    { id: 's3', stage: 'start', title: '원하는 본식 날짜·지역 후보 정하기', desc: '길일/계절/하객 동선 고려', owner: 'together', xp: 25 },
+
+    { id: 'h1', stage: 'hall', title: '웨딩홀 투어 & 계약 완료하기', desc: '식대·보증인원·주차 확인', owner: 'together', xp: 40 },
+    { id: 'h2', stage: 'hall', title: '스튜디오·드레스·메이크업(스드메) 결정', desc: '원하는 무드 레퍼런스 모으기', owner: 'bride', xp: 35 },
+    { id: 'h3', stage: 'hall', title: '본식 스냅 & DVD 업체 예약', desc: '마음에 드는 작가님 일정 선점', owner: 'together', xp: 30 },
+
+    { id: 'n1', stage: 'snap', title: '웨딩 촬영 드레스·예복 가봉 & 소품 챙기기', desc: '웨딩슈즈·간식·촬영 시안', owner: 'together', xp: 30 },
+    { id: 'n2', stage: 'snap', title: '웨딩 촬영 클리어하기!', desc: '웃는 연습하고 예쁘게 찍기', owner: 'together', xp: 40 },
+    { id: 'n3', stage: 'snap', title: '웨딩링(예물) 고르기 & 제작 맡기기', desc: '각인 문구도 정해 보기', owner: 'together', xp: 35 },
+    { id: 'n4', stage: 'snap', title: '양가 혼주 한복·예복·메이크업 예약', desc: '어머님·아버님 취향 여쭤보기', owner: 'together', xp: 25 },
+    { id: 'n5', stage: 'snap', title: '사회자·축가·부케·식순 정하기', desc: '섭외 및 BGM 리스트업', owner: 'groom', xp: 30 },
+
+    { id: 'i1', stage: 'invite', title: '모바일 & 종이 청첩장 제작하기', desc: '사진 셀렉 & 오타 검수', owner: 'together', xp: 30 },
+    { id: 'i2', stage: 'invite', title: '청첩장 모임 & 하객 인원 정리', desc: '식권·답례품 수량 파악', owner: 'together', xp: 25 },
+    { id: 'i3', stage: 'invite', title: '대절버스·주차·본식 당일 동선 체크', desc: '멀리서 오시는 하객 챙기기', owner: 'groom', xp: 25 },
+
+    { id: 'm1', stage: 'home', title: '신혼집 계약 & 가전·가구 리스트업', desc: '필수템부터 우선순위 정하기', owner: 'together', xp: 40 },
+    { id: 'm2', stage: 'home', title: '신혼여행지 정하고 항공·숙소 예매', desc: '휴가 일정·환전·로밍까지', owner: 'together', xp: 40 },
+    { id: 'm3', stage: 'home', title: '혼인신고 & 부부 공동 생활비 규칙 정하기', desc: '우리만의 경제 룰 세팅', owner: 'together', xp: 30 }
+  ];
+
+  const DEFAULT_COUPONS = [
+    { id: 'cp1', name: '💆‍♀️ 어깨·다리 마사지 15분 권', cond: '퀘스트 1개 클리어 보상' },
+    { id: 'cp2', name: '🍗 오늘 야식 메뉴 선택권 + 쏘기', cond: '보스 1마리 처치 시' },
+    { id: 'cp3', name: '🧽 설거지·분리수거 1회 패스권', cond: '상대방보다 먼저 100P 달성' },
+    { id: 'cp4', name: '☕ 주말 모닝커피 배달권', cond: '서로 기분 좋을 때 언제든' }
+  ];
+
+  const DEFAULT_ROULETTE = [
+    '👰‍♀️ 예신 의견대로 가기!',
+    '🤵‍♂️ 예랑 의견대로 가기!',
+    '💕 둘이 같이 해치우기!',
+    '☕ 커피 내기 가위바위보!',
+    '🍦 아이스크림 먹고 결정!',
+    '🎲 주사위 높은 쪽이 승!'
+  ];
+
+  const RANKS = [
+    [0, '🐣', '콩닥콩닥 첫걸음 커플'],
+    [100, '💘', '척척 호흡 큐피드 듀오'],
+    [220, '💐', '찰떡궁합 웨딩 콤비'],
+    [360, '👑', '노련한 결혼 플래너'],
+    [520, '🏰', '무적의 웨딩 레전드']
+  ];
+
+  const PREFIX_DONE = 'wq2_done_';
+  const PREFIX_CUSTOM_Q = 'wq2_cq_';
+  const PREFIX_DELETED = 'wq2_del_';
+  const PREFIX_COUPON = 'wq2_cp_';
+  const PREFIX_COUPON_USED = 'wq2_cpu_';
+
+  let currentTab = 'quests';
+  let currentStage = 'all';
+  let spinning = false;
+
+  function getBrideName() { return (localStorage.getItem('wq2_bride_name') || '').trim() || '예신'; }
+  function getGroomName() { return (localStorage.getItem('wq2_groom_name') || '').trim() || '예랑'; }
+
+  function playDing(freq) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq || 660, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime((freq || 660) * 1.45, ctx.currentTime + 0.11);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.23);
+    } catch (e) {}
+  }
+
+  function burst(el, emoji) {
+    const r = el.getBoundingClientRect();
+    const span = document.createElement('span');
+    span.className = 'burst';
+    span.textContent = emoji;
+    span.style.left = (r.left + r.width / 2) + 'px';
+    span.style.top = (r.top + window.scrollY) + 'px';
+    document.body.appendChild(span);
+    setTimeout(() => span.remove(), 760);
+  }
+
+  function updateDday() {
+    const btn = document.getElementById('ddayBtn');
+    const val = localStorage.getItem('wq2_wedding_date') || '';
+    if (!val) { btn.textContent = '📅 본식 D-Day 설정'; return; }
+    const p = val.split('-');
+    if (p.length !== 3) { btn.textContent = '📅 본식 D-Day 설정'; return; }
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const wed = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    const diff = Math.ceil((wed - today) / 86400000);
+    btn.textContent = diff > 0 ? '💍 본식 D-' + diff : (diff === 0 ? '💍 오늘이 본식!' : '💍 결혼 D+' + Math.abs(diff));
+  }
+
+  function getAllQuests() {
+    const list = [];
+    for (const q of DEFAULT_QUESTS) {
+      if (localStorage.getItem(PREFIX_DELETED + q.id) === '1') continue;
+      list.push(q);
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX_CUSTOM_Q)) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) list.push(item);
+        } catch (e) {}
+      }
+    }
+    return list;
+  }
+
+  function getDoneState(q) {
+    const raw = localStorage.getItem(PREFIX_DONE + q.id);
+    if (raw === 'bride' || raw === 'groom' || raw === 'together') return raw;
+    return '';
+  }
+
+  function computeStats(quests) {
+    let totalXp = 0, bridePts = 0, groomPts = 0, brideCnt = 0, groomCnt = 0, togetherCnt = 0, doneCnt = 0;
+    for (const q of quests) {
+      const d = getDoneState(q);
+      if (!d) continue;
+      doneCnt += 1;
+      totalXp += q.xp;
+      if (d === 'bride') { bridePts += q.xp; brideCnt += 1; }
+      else if (d === 'groom') { groomPts += q.xp; groomCnt += 1; }
+      else if (d === 'together') {
+        const half = Math.round(q.xp / 2);
+        bridePts += half; groomPts += half;
+        brideCnt += 1; groomCnt += 1; togetherCnt += 1;
+      }
+    }
+    let clearedStages = 0;
+    for (const st of STAGES) {
+      const items = quests.filter(q => q.stage === st.id);
+      if (items.length > 0 && items.every(q => getDoneState(q) !== '')) clearedStages += 1;
+    }
+    return { totalXp, bridePts, groomPts, brideCnt, groomCnt, togetherCnt, doneCnt, clearedStages };
+  }
+
+  function renderStats(quests) {
+    const st = computeStats(quests);
+    const level = Math.floor(st.totalXp / 100) + 1;
+    const inLevel = st.totalXp % 100;
+    let rank = RANKS[0];
+    for (const r of RANKS) {
+      if (st.totalXp >= r[0]) rank = r;
+    }
+
+    document.getElementById('avatarBox').textContent = rank[1];
+    document.getElementById('lvChip').textContent = 'LV.' + level;
+    document.getElementById('lvTitle').textContent = rank[2];
+    document.getElementById('expText').textContent = inLevel + ' / 100 EXP (총 ' + st.totalXp + ')';
+    document.getElementById('expBar').style.width = inLevel + '%';
+    document.getElementById('brideLabel').textContent = '👰‍♀️ ' + getBrideName();
+    document.getElementById('groomLabel').textContent = '🤵‍♂️ ' + getGroomName();
+    document.getElementById('bridePts').textContent = st.bridePts + ' P';
+    document.getElementById('groomPts').textContent = st.groomPts + ' P';
+    document.getElementById('brideCount').textContent = '클리어 ' + st.brideCnt + '개';
+    document.getElementById('groomCount').textContent = '클리어 ' + st.groomCnt + '개';
+  }
+
+  function ownerLabel(o) {
+    if (o === 'bride') return { text: '👰‍♀️ ' + getBrideName() + ' 담당', cls: 'owner-bride' };
+    if (o === 'groom') return { text: '🤵‍♂️ ' + getGroomName() + ' 담당', cls: 'owner-groom' };
+    return { text: '💕 같이 하기', cls: 'owner-together' };
+  }
+
+  function renderQuests() {
+    const quests = getAllQuests();
+    renderStats(quests);
+
+    const container = document.getElementById('questContainer');
+    container.textContent = '';
+
+    const stagesToShow = currentStage === 'all' ? STAGES : STAGES.filter(s => s.id === currentStage);
+    const bName = getBrideName();
+    const gName = getGroomName();
+
+    for (const st of stagesToShow) {
+      const items = quests.filter(q => q.stage === st.id);
+      if (items.length === 0) continue;
+
+      const doneNum = items.filter(q => getDoneState(q) !== '').length;
+      const hpPct = Math.round(((items.length - doneNum) / items.length) * 100);
+      const isCleared = doneNum === items.length;
+
+      const group = document.createElement('div');
+      group.className = 'stage-group';
+
+      const boss = document.createElement('div');
+      boss.className = 'boss-card' + (isCleared ? ' cleared' : '');
+
+      const bTop = document.createElement('div');
+      bTop.className = 'boss-top';
+      const bNameEl = document.createElement('div');
+      bNameEl.className = 'boss-name';
+      bNameEl.textContent = st.name;
+      const bHpEl = document.createElement('div');
+      bHpEl.className = 'boss-hp-text';
+      bHpEl.textContent = isCleared ? '👑 보스 처치 완료!' : ('보스 HP ' + hpPct + '% (' + doneNum + '/' + items.length + ')');
+      bTop.appendChild(bNameEl);
+      bTop.appendChild(bHpEl);
+
+      const track = document.createElement('div');
+      track.className = 'hp-track';
+      const fill = document.createElement('div');
+      fill.className = 'hp-fill';
+      fill.style.width = (isCleared ? 100 : hpPct) + '%';
+      track.appendChild(fill);
+
+      boss.appendChild(bTop);
+      boss.appendChild(track);
+      group.appendChild(boss);
+
+      const grid = document.createElement('div');
+      grid.className = 'quest-list';
+
+      for (const q of items) {
+        const doneBy = getDoneState(q);
+        const card = document.createElement('div');
+        card.className = 'quest-card' + (doneBy ? ' done' : '');
+
+        const top = document.createElement('div');
+        top.className = 'quest-top';
+
+        const left = document.createElement('div');
+        const t = document.createElement('p');
+        t.className = 'quest-title';
+        t.textContent = (doneBy ? '✅ ' : '') + q.title;
+        left.appendChild(t);
+
+        if (q.desc) {
+          const d = document.createElement('p');
+          d.className = 'quest-desc';
+          d.textContent = q.desc;
+          left.appendChild(d);
+        }
+
+        const xp = document.createElement('span');
+        xp.className = 'xp-badge';
+        xp.textContent = '+' + q.xp + ' EXP';
+
+        top.appendChild(left);
+        top.appendChild(xp);
+        card.appendChild(top);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'quest-bottom';
+
+        const tagInfo = ownerLabel(q.owner);
+        const tag = document.createElement('span');
+        tag.className = 'owner-tag ' + tagInfo.cls;
+        tag.textContent = tagInfo.text;
+        bottom.appendChild(tag);
+
+        const btns = document.createElement('div');
+        btns.className = 'action-btns';
+
+        const roles = [
+          { key: 'bride', label: '👰‍♀️ ' + bName, cls: 'selected-bride', emoji: '💖' },
+          { key: 'groom', label: '🤵‍♂️ ' + gName, cls: 'selected-groom', emoji: '💙' },
+          { key: 'together', label: '💕 같이', cls: 'selected-together', emoji: '🎉' }
+        ];
+
+        for (const r of roles) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'stamp-btn' + (doneBy === r.key ? ' ' + r.cls : '');
+          b.textContent = r.label;
+          b.addEventListener('click', function () {
+            if (doneBy === r.key) {
+              localStorage.removeItem(PREFIX_DONE + q.id);
+            } else {
+              localStorage.setItem(PREFIX_DONE + q.id, r.key);
+              playDing();
+              burst(b, r.emoji);
+            }
+            renderQuests();
+            renderBadges();
+          });
+          btns.appendChild(b);
+        }
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.addEventListener('click', function () {
+          if (q.id.startsWith('c_')) localStorage.removeItem(PREFIX_CUSTOM_Q + q.id);
+          else localStorage.setItem(PREFIX_DELETED + q.id, '1');
+          localStorage.removeItem(PREFIX_DONE + q.id);
+          renderQuests();
+          renderBadges();
+        });
+        btns.appendChild(del);
+
+        bottom.appendChild(btns);
+        card.appendChild(bottom);
+        grid.appendChild(card);
+      }
+
+      group.appendChild(grid);
+      container.appendChild(group);
+    }
+  }
+
+  function renderBadges() {
+    const quests = getAllQuests();
+    const st = computeStats(quests);
+    const hasBothCheers = !!(localStorage.getItem('wq2_cheer_bride') && localStorage.getItem('wq2_cheer_groom'));
+    let usedCoupon = false;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX_COUPON_USED) && localStorage.getItem(k) === '1') { usedCoupon = true; break; }
+    }
+
+    const badges = [
+      { ico: '🌱', name: '설레는 첫 도장', desc: '퀘스트 첫 1개 클리어', ok: st.doneCnt >= 1 },
+      { ico: '🤝', name: '천생연분 콤비', desc: '"같이" 퀘스트 3개 클리어', ok: st.togetherCnt >= 3 },
+      { ico: '🔥', name: '열정 폭발 듀오', desc: '누적 150 EXP 달성', ok: st.totalXp >= 150 },
+      { ico: '👑', name: '보스 킬러', desc: '스테이지 보스 1마리 처치', ok: st.clearedStages >= 1 },
+      { ico: '💖', name: '응원왕 커플', desc: '서로에게 한마디 둘 다 남기기', ok: hasBothCheers },
+      { ico: '🎁', name: '스윗 보상 타임', desc: '커플 보상 쿠폰 1회 사용', ok: usedCoupon }
+    ];
+
+    const container = document.getElementById('badgeContainer');
+    container.textContent = '';
+    for (const b of badges) {
+      const card = document.createElement('div');
+      card.className = 'badge-card ' + (b.ok ? 'unlocked' : 'locked');
+      const ico = document.createElement('div');
+      ico.className = 'badge-ico';
+      ico.textContent = b.ok ? b.ico : '🔒';
+      const name = document.createElement('p');
+      name.className = 'badge-name';
+      name.textContent = b.name;
+      const desc = document.createElement('p');
+      desc.className = 'badge-desc';
+      desc.textContent = b.desc;
+      card.appendChild(ico);
+      card.appendChild(name);
+      card.appendChild(desc);
+      container.appendChild(card);
+    }
+  }
+
+  function getRouletteList() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('wq2_roulette_list') || 'null');
+      if (Array.isArray(saved) && saved.length > 0) return saved;
+    } catch (e) {}
+    return [...DEFAULT_ROULETTE];
+  }
+
+  function renderRoulette() {
+    const list = getRouletteList();
+    const wrap = document.getElementById('rouletteOptions');
+    wrap.textContent = '';
+    list.forEach((item, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'r-chip';
+      const txt = document.createElement('span');
+      txt.textContent = item;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.textContent = '✕';
+      rm.addEventListener('click', () => {
+        if (list.length <= 2) return;
+        const next = list.filter((_, i) => i !== idx);
+        localStorage.setItem('wq2_roulette_list', JSON.stringify(next));
+        renderRoulette();
+      });
+      chip.appendChild(txt);
+      chip.appendChild(rm);
+      wrap.appendChild(chip);
+    });
+  }
+
+  document.getElementById('spinBtn').addEventListener('click', function () {
+    if (spinning) return;
+    const list = getRouletteList();
+    if (list.length === 0) return;
+    spinning = true;
+    const btn = this;
+    btn.disabled = true;
+    const disp = document.getElementById('rouletteDisplay');
+    let ticks = 0;
+    const timer = setInterval(() => {
+      disp.textContent = list[Math.floor(Math.random() * list.length)];
+      ticks += 1;
+      if (ticks >= 16) {
+        clearInterval(timer);
+        const winner = list[Math.floor(Math.random() * list.length)];
+        disp.textContent = '🎉 ' + winner;
+        playDing(780);
+        burst(disp, '🎊');
+        spinning = false;
+        btn.disabled = false;
+      }
+    }, 75);
+  });
+
+  document.getElementById('addRouletteBtn').addEventListener('click', () => {
+    const inp = document.getElementById('newRouletteOpt');
+    const v = inp.value.trim();
+    if (!v) return;
+    const list = getRouletteList();
+    list.push(v);
+    localStorage.setItem('wq2_roulette_list', JSON.stringify(list));
+    inp.value = '';
+    renderRoulette();
+  });
+
+  function getAllCoupons() {
+    const list = [...DEFAULT_COUPONS];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX_COUPON)) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) list.push(item);
+        } catch (e) {}
+      }
+    }
+    return list;
+  }
+
+  function renderCoupons() {
+    const container = document.getElementById('couponContainer');
+    container.textContent = '';
+    for (const cp of getAllCoupons()) {
+      const used = localStorage.getItem(PREFIX_COUPON_USED + cp.id) === '1';
+      const card = document.createElement('div');
+      card.className = 'coupon-card' + (used ? ' used' : '');
+
+      const info = document.createElement('div');
+      const name = document.createElement('p');
+      name.className = 'coupon-name';
+      name.textContent = cp.name;
+      const meta = document.createElement('div');
+      meta.className = 'coupon-meta';
+      meta.textContent = used ? '사용 완료! (다시 누르면 복구)' : cp.cond;
+      info.appendChild(name);
+      info.appendChild(meta);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'coupon-btn';
+      btn.textContent = used ? '사용됨' : '쓰기 🎁';
+      btn.addEventListener('click', function () {
+        if (used) localStorage.removeItem(PREFIX_COUPON_USED + cp.id);
+        else {
+          localStorage.setItem(PREFIX_COUPON_USED + cp.id, '1');
+          playDing();
+          burst(btn, '🎁');
+        }
+        renderCoupons();
+        renderBadges();
+      });
+
+      card.appendChild(info);
+      card.appendChild(btn);
+      container.appendChild(card);
+    }
+  }
+
+  // Setup panel
+  const setupPanel = document.getElementById('setupPanel');
+  const toggleSetup = () => setupPanel.classList.toggle('hidden');
+  document.getElementById('toggleSetupBtn').addEventListener('click', toggleSetup);
+  document.getElementById('ddayBtn').addEventListener('click', toggleSetup);
+
+  const bnInput = document.getElementById('brideNameInput');
+  const gnInput = document.getElementById('groomNameInput');
+  const wdInput = document.getElementById('weddingDateInput');
+  bnInput.value = localStorage.getItem('wq2_bride_name') || '';
+  gnInput.value = localStorage.getItem('wq2_groom_name') || '';
+  wdInput.value = localStorage.getItem('wq2_wedding_date') || '';
+
+  bnInput.addEventListener('input', () => { localStorage.setItem('wq2_bride_name', bnInput.value); renderQuests(); });
+  gnInput.addEventListener('input', () => { localStorage.setItem('wq2_groom_name', gnInput.value); renderQuests(); });
+  wdInput.addEventListener('change', () => { localStorage.setItem('wq2_wedding_date', wdInput.value); updateDday(); });
+
+  const cb = document.getElementById('cheerBride');
+  const cg = document.getElementById('cheerGroom');
+  cb.value = localStorage.getItem('wq2_cheer_bride') || '';
+  cg.value = localStorage.getItem('wq2_cheer_groom') || '';
+  cb.addEventListener('input', () => { localStorage.setItem('wq2_cheer_bride', cb.value); renderBadges(); });
+  cg.addEventListener('input', () => { localStorage.setItem('wq2_cheer_groom', cg.value); renderBadges(); });
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('tab-quests').classList.toggle('hidden', currentTab !== 'quests');
+      document.getElementById('tab-roulette').classList.toggle('hidden', currentTab !== 'roulette');
+      document.getElementById('tab-badges').classList.toggle('hidden', currentTab !== 'badges');
+      document.getElementById('tab-coupons').classList.toggle('hidden', currentTab !== 'coupons');
+    });
+  });
+
+  document.querySelectorAll('.stage-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentStage = btn.dataset.stage;
+      document.querySelectorAll('.stage-chip').forEach(b => b.classList.toggle('active', b === btn));
+      renderQuests();
+    });
+  });
+
+  document.getElementById('addQuestBtn').addEventListener('click', () => {
+    const titleEl = document.getElementById('newTitle');
+    const title = titleEl.value.trim();
+    if (!title) return;
+    const id = 'c_' + Date.now();
+    const item = {
+      id,
+      stage: document.getElementById('newStage').value,
+      title,
+      desc: '',
+      owner: document.getElementById('newOwner').value,
+      xp: parseInt(document.getElementById('newXp').value, 10) || 25
+    };
+    localStorage.setItem(PREFIX_CUSTOM_Q + id, JSON.stringify(item));
+    titleEl.value = '';
+    playDing();
+    renderQuests();
+  });
+
+  document.getElementById('addCouponBtn').addEventListener('click', () => {
+    const nEl = document.getElementById('newCouponName');
+    const cEl = document.getElementById('newCouponCond');
+    const name = nEl.value.trim();
+    if (!name) return;
+    const id = 'cp_' + Date.now();
+    localStorage.setItem(PREFIX_COUPON + id, JSON.stringify({
+      id,
+      name,
+      cond: cEl.value.trim() || '우리만의 특별 보상'
+    }));
+    nEl.value = '';
+    cEl.value = '';
+    playDing();
+    renderCoupons();
+  });
+
+  updateDday();
+  renderQuests();
+  renderRoulette();
+  renderBadges();
+  renderCoupons();
+})();
+</script>
+</body>
+</html>

@@ -659,6 +659,259 @@
   }
   .coupon-card.used .coupon-btn { background: var(--surface-2); color: var(--muted); }
 
+  /* 레벨별 축하 아이템 */
+  .item-shelf {
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 0 9px;
+    overflow: hidden;
+  }
+  .item-shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px 10px;
+    flex-wrap: wrap;
+    padding: 0 13px 7px;
+  }
+  .item-shelf-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+  }
+  .item-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-left: 2px;
+  }
+  .item-next {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--rose);
+    word-break: keep-all;
+  }
+  .item-next.all-done { color: var(--mint); }
+  .item-rail {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 13px 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .item-rail::-webkit-scrollbar { display: none; }
+  .item-chip {
+    flex: 0 0 auto;
+    width: 84px;
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 8px 6px 7px;
+    text-align: center;
+  }
+  .item-chip .ic-emoji {
+    display: block;
+    font-size: 23px;
+    line-height: 1.15;
+  }
+  .item-chip .ic-name {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-top: 3px;
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  .item-chip .ic-lv {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .item-chip.got {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 78%);
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.16);
+  }
+  .item-chip.got .ic-lv { color: var(--gold); }
+  .item-chip.locked { opacity: 0.55; }
+  .item-chip.locked .ic-emoji { filter: grayscale(0.9); }
+  .item-chip.locked .ic-name { color: var(--muted); }
+
+  .ic-lock {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    font-size: 9.5px;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .sec-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 17px;
+    margin: 0 0 3px;
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+    word-break: keep-all;
+  }
+  .item-collect { margin-bottom: 20px; }
+  .item-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  @media (min-width: 680px) {
+    .item-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .item-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 10px 11px;
+    text-align: center;
+  }
+  .item-card .ic-emoji {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .item-card .ic-name {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 6px 0 2px;
+    word-break: keep-all;
+  }
+  .item-card .ic-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .item-card.got {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 60%);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+  }
+  .item-card.got .ic-meta { color: var(--gold); }
+  .item-card.locked { opacity: 0.58; }
+  .item-card.locked .ic-emoji { filter: grayscale(0.9); }
+  .item-card.locked .ic-name { color: var(--muted); }
+
+  .just-got {
+    animation: itemPop 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes itemPop {
+    0% { transform: scale(0.86); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+    45% { transform: scale(1.09); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    100% { transform: scale(1); }
+  }
+
+  /* 레벨업 축하 토스트 */
+  .toast-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 0;
+    pointer-events: none;
+  }
+  .levelup-toast {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FF5C8A 0%, #FF8A5C 58%, #FFB03D 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 13px 15px 14px;
+    box-shadow: 0 14px 34px rgba(255, 92, 138, 0.38);
+    animation: toastIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    cursor: pointer;
+  }
+  .levelup-toast.out { animation: toastOut 0.34s ease forwards; }
+  @keyframes toastIn {
+    0% { opacity: 0; transform: translateY(-22px) scale(0.94); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toastOut {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-18px) scale(0.96); }
+  }
+  .toast-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    opacity: 0.9;
+  }
+  .toast-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 21px;
+    margin: 2px 0 7px;
+  }
+  .toast-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 13px;
+    padding: 7px 11px;
+    min-width: 0;
+  }
+  .toast-item .ti-emoji {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .toast-item .ti-body { min-width: 0; }
+  .toast-item .ti-name { font-size: 14px; font-weight: 800; }
+  .toast-item .ti-lv {
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.92;
+    margin-top: 1px;
+    word-break: keep-all;
+  }
+  .toast-extra {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 7px;
+    opacity: 0.95;
+    word-break: keep-all;
+  }
+
+  .emoji-rain {
+    position: fixed;
+    top: -46px;
+    z-index: 1190;
+    pointer-events: none;
+    animation: rainFall var(--dur, 1.9s) cubic-bezier(0.35, 0.06, 0.75, 1) forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes rainFall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7); }
+    12% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--drift, 0px), 108vh, 0) rotate(var(--rot, 200deg)) scale(2.05); }
+  }
+
   .burst {
     position: fixed;
     pointer-events: none;
@@ -674,6 +927,7 @@
 </style>
 </head>
 <body>
+<div class="toast-layer" id="toastLayer"></div>
 <div class="app">
   <section class="hero">
     <div class="hero-top">
@@ -745,6 +999,14 @@
         </div>
       </div>
     </div>
+
+    <div class="item-shelf">
+      <div class="item-shelf-head">
+        <span class="item-shelf-title">🎁 레벨별 축하 아이템 <span class="item-count" id="itemCount">0/7</span></span>
+        <span class="item-next" id="itemNext">다음 아이템을 향해 고고!</span>
+      </div>
+      <div class="item-rail" id="itemRail"></div>
+    </div>
   </section>
 
   <nav class="nav-tabs">
@@ -814,6 +1076,13 @@
 
   <!-- BADGES -->
   <section id="tab-badges" class="hidden">
+    <div class="item-collect">
+      <h2 class="sec-title">🎁 레벨별 축하 아이템</h2>
+      <p class="sec-sub" id="itemCollectSub">퀘스트에 도장을 찍어 EXP를 모으면 레벨업할 때마다 축하 아이템이 하나씩 열려요!</p>
+      <div class="item-grid" id="itemGrid"></div>
+    </div>
+    <h2 class="sec-title">🏆 업적 도감</h2>
+    <p class="sec-sub">퀘스트·보스·응원 기록으로 모으는 명예 배지</p>
     <div class="badge-grid" id="badgeContainer"></div>
   </section>
 
@@ -889,6 +1158,17 @@
     [520, '🏰', '무적의 웨딩 레전드']
   ];
 
+  // 레벨업 축하 아이템: 레벨 = Math.floor(총 EXP / 100) + 1 이라 LV.n은 (n-1)*100 EXP에서 해금
+  const LEVEL_ITEMS = [
+    { lv: 2, emoji: '💍', name: '커플 링', desc: '첫 레벨업 기념 반짝 링' },
+    { lv: 3, emoji: '💐', name: '설렘 부케', desc: '꽃다발처럼 부푼 마음' },
+    { lv: 4, emoji: '📸', name: '황금 스냅 필름', desc: '웃음이 남는 순간 포착' },
+    { lv: 5, emoji: '🥂', name: '축하 샴페인', desc: '둘이 짝 맞춰 건배!' },
+    { lv: 6, emoji: '🗡️', name: '명예의 웨딩 소드', desc: '레벨 6 기념 그 🗡️' },
+    { lv: 7, emoji: '👑', name: '로열 웨딩 티아라', desc: '오늘의 주인공은 우리' },
+    { lv: 8, emoji: '🏰', name: '드림 캐슬 열쇠', desc: '우리만의 성을 여는 열쇠' }
+  ];
+
   const PREFIX_DONE = 'wq2_done_';
   const PREFIX_CUSTOM_Q = 'wq2_cq_';
   const PREFIX_DELETED = 'wq2_del_';
@@ -898,6 +1178,7 @@
   let currentTab = 'quests';
   let currentStage = 'all';
   let spinning = false;
+  let lastLevel = null;
 
   function getBrideName() { return (localStorage.getItem('wq2_bride_name') || '').trim() || '예신'; }
   function getGroomName() { return (localStorage.getItem('wq2_groom_name') || '').trim() || '예랑'; }
@@ -930,6 +1211,203 @@
     span.style.top = (r.top + window.scrollY) + 'px';
     document.body.appendChild(span);
     setTimeout(() => span.remove(), 760);
+  }
+
+  function levelFromXp(xp) {
+    return Math.floor(xp / 100) + 1;
+  }
+
+  function playFanfare() {
+    playDing(660);
+    setTimeout(() => playDing(880), 120);
+    setTimeout(() => playDing(1046), 250);
+  }
+
+  function emojiRain(emojis) {
+    const list = emojis && emojis.length ? emojis : ['🎉', '✨', '💖'];
+    for (let i = 0; i < 16; i++) {
+      const span = document.createElement('span');
+      span.className = 'emoji-rain';
+      span.textContent = list[i % list.length];
+      span.style.left = (4 + Math.random() * 88).toFixed(1) + '%';
+      span.style.fontSize = (16 + Math.random() * 16).toFixed(0) + 'px';
+      span.style.setProperty('--dur', (1.5 + Math.random() * 1.1).toFixed(2) + 's');
+      span.style.setProperty('--drift', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      span.style.setProperty('--rot', (Math.random() * 520 - 260).toFixed(0) + 'deg');
+      span.style.animationDelay = (Math.random() * 0.45).toFixed(2) + 's';
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 3400);
+    }
+  }
+
+  function markJustGot(levels) {
+    for (const lv of levels) {
+      document.querySelectorAll('[data-item-lv="' + lv + '"]').forEach(el => {
+        el.classList.add('just-got');
+        setTimeout(() => el.classList.remove('just-got'), 1100);
+      });
+    }
+  }
+
+  function dismissToast(toast) {
+    if (!toast || toast.dataset.closing === '1') return;
+    toast.dataset.closing = '1';
+    toast.classList.add('out');
+    setTimeout(() => { if (toast.parentNode) toast.remove(); }, 380);
+  }
+
+  function celebrateLevelUp(fromLv, toLv) {
+    const gained = LEVEL_ITEMS.filter(it => it.lv > fromLv && it.lv <= toLv);
+    const layer = document.getElementById('toastLayer');
+
+    if (layer) {
+      const toast = document.createElement('div');
+      toast.className = 'levelup-toast';
+      toast.setAttribute('role', 'status');
+
+      const kicker = document.createElement('div');
+      kicker.className = 'toast-kicker';
+      kicker.textContent = 'LEVEL UP!';
+      toast.appendChild(kicker);
+
+      const title = document.createElement('div');
+      title.className = 'toast-title';
+      title.textContent = '🎉 LV.' + toLv + ' 달성!';
+      toast.appendChild(title);
+
+      if (gained.length > 0) {
+        const top = gained[gained.length - 1];
+        const box = document.createElement('div');
+        box.className = 'toast-item';
+
+        const em = document.createElement('span');
+        em.className = 'ti-emoji';
+        em.textContent = top.emoji;
+
+        const body = document.createElement('div');
+        body.className = 'ti-body';
+        const nm = document.createElement('div');
+        nm.className = 'ti-name';
+        nm.textContent = top.name + ' 획득!';
+        const meta = document.createElement('div');
+        meta.className = 'ti-lv';
+        meta.textContent = 'LV.' + top.lv + ' 축하 아이템 · ' + top.desc;
+        body.appendChild(nm);
+        body.appendChild(meta);
+
+        box.appendChild(em);
+        box.appendChild(body);
+        toast.appendChild(box);
+
+        if (gained.length > 1) {
+          const extra = document.createElement('div');
+          extra.className = 'toast-extra';
+          extra.textContent = '한 번에 ' + gained.length + '개! ' +
+            gained.slice(0, -1).map(g => g.emoji + ' ' + g.name).join(' · ') + '도 함께 획득';
+          toast.appendChild(extra);
+        }
+      }
+
+      toast.addEventListener('click', () => dismissToast(toast));
+      layer.appendChild(toast);
+      setTimeout(() => dismissToast(toast), 4200);
+    }
+
+    const emojis = gained.length > 0 ? gained.map(g => g.emoji) : ['🎉', '✨', '💖'];
+    emojiRain(emojis);
+    playFanfare();
+    markJustGot(gained.map(g => g.lv));
+  }
+
+  function renderLevelItems(level, totalXp) {
+    const got = LEVEL_ITEMS.filter(it => it.lv <= level);
+    const next = LEVEL_ITEMS.find(it => it.lv > level);
+    const rail = document.getElementById('itemRail');
+    const grid = document.getElementById('itemGrid');
+    const countEl = document.getElementById('itemCount');
+    const nextEl = document.getElementById('itemNext');
+    const subEl = document.getElementById('itemCollectSub');
+
+    if (countEl) countEl.textContent = got.length + '/' + LEVEL_ITEMS.length;
+
+    if (nextEl) {
+      if (next) {
+        const needXp = Math.max(0, (next.lv - 1) * 100 - totalXp);
+        nextEl.textContent = '다음 ' + next.emoji + ' LV.' + next.lv + ' · ' + needXp + ' EXP 남음';
+        nextEl.classList.remove('all-done');
+      } else {
+        nextEl.textContent = '🏆 모든 축하 아이템 수집 완료!';
+        nextEl.classList.add('all-done');
+      }
+    }
+
+    if (subEl) {
+      subEl.textContent = '지금 ' + got.length + '개 획득!' + (next
+        ? ' 다음은 LV.' + next.lv + ' ' + next.emoji + ' ' + next.name + '이에요.'
+        : ' 컬렉션을 전부 모았어요 🏆') + ' 퀘스트 도장을 찍을 때마다 EXP가 쌓여요.';
+    }
+
+    if (rail) {
+      rail.textContent = '';
+      for (const it of LEVEL_ITEMS) {
+        const unlocked = level >= it.lv;
+        const chip = document.createElement('div');
+        chip.className = 'item-chip ' + (unlocked ? 'got' : 'locked');
+        chip.dataset.itemLv = String(it.lv);
+
+        const em = document.createElement('span');
+        em.className = 'ic-emoji';
+        em.textContent = it.emoji;
+        const nm = document.createElement('span');
+        nm.className = 'ic-name';
+        nm.textContent = it.name;
+        const lvEl = document.createElement('span');
+        lvEl.className = 'ic-lv';
+        lvEl.textContent = unlocked ? 'LV.' + it.lv + ' 획득' : 'LV.' + it.lv;
+
+        chip.appendChild(em);
+        chip.appendChild(nm);
+        chip.appendChild(lvEl);
+        if (!unlocked) {
+          const lock = document.createElement('span');
+          lock.className = 'ic-lock';
+          lock.textContent = '🔒';
+          chip.appendChild(lock);
+        }
+        rail.appendChild(chip);
+      }
+    }
+
+    if (grid) {
+      grid.textContent = '';
+      for (const it of LEVEL_ITEMS) {
+        const unlocked = level >= it.lv;
+        const card = document.createElement('div');
+        card.className = 'item-card ' + (unlocked ? 'got' : 'locked');
+        card.dataset.itemLv = String(it.lv);
+
+        const em = document.createElement('div');
+        em.className = 'ic-emoji';
+        em.textContent = it.emoji;
+        const nm = document.createElement('div');
+        nm.className = 'ic-name';
+        nm.textContent = it.name;
+        const meta = document.createElement('div');
+        meta.className = 'ic-meta';
+        meta.textContent = unlocked ? 'LV.' + it.lv + ' 획득!' : 'LV.' + it.lv + ' 달성 시';
+
+        card.appendChild(em);
+        card.appendChild(nm);
+        card.appendChild(meta);
+        if (!unlocked) {
+          const lock = document.createElement('span');
+          lock.className = 'ic-lock';
+          lock.textContent = '🔒';
+          card.appendChild(lock);
+        }
+        grid.appendChild(card);
+      }
+    }
   }
 
   function updateDday() {
@@ -1012,6 +1490,15 @@
     document.getElementById('groomPts').textContent = st.groomPts + ' P';
     document.getElementById('brideCount').textContent = '클리어 ' + st.brideCnt + '개';
     document.getElementById('groomCount').textContent = '클리어 ' + st.groomCnt + '개';
+
+    renderLevelItems(level, st.totalXp);
+
+    // 레벨이 '올라간 순간'에만 축하 연출 (첫 로드·레벨 하락 때는 조용히)
+    const prevLevel = lastLevel;
+    lastLevel = level;
+    if (prevLevel !== null && level > prevLevel) {
+      celebrateLevelUp(prevLevel, level);
+    }
   }
 
   function ownerLabel(o) {

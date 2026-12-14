@@ -741,9 +741,13 @@
     box-shadow: 0 3px 10px rgba(245, 158, 11, 0.16);
   }
   .item-chip.got .ic-lv { color: var(--gold); }
-  .item-chip.locked { opacity: 0.55; }
-  .item-chip.locked .ic-emoji { filter: grayscale(0.9); }
-  .item-chip.locked .ic-name { color: var(--muted); }
+  .item-chip.locked {
+    background: var(--surface-2);
+    border-style: dashed;
+  }
+  .item-chip.locked .ic-emoji { filter: grayscale(1); opacity: 0.6; }
+  .item-chip.locked .ic-name { color: var(--muted); font-weight: 700; }
+  .item-chip.locked .ic-lv { opacity: 0.85; }
 
   .ic-lock {
     position: absolute;
@@ -805,8 +809,11 @@
     box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
   }
   .item-card.got .ic-meta { color: var(--gold); }
-  .item-card.locked { opacity: 0.58; }
-  .item-card.locked .ic-emoji { filter: grayscale(0.9); }
+  .item-card.locked {
+    background: var(--surface-2);
+    border-style: dashed;
+  }
+  .item-card.locked .ic-emoji { filter: grayscale(1); opacity: 0.62; }
   .item-card.locked .ic-name { color: var(--muted); }
 
   .just-got {
